@@ -109,6 +109,17 @@ Yes — copy `skills/markdown-docs/` as a template, write a SKILL.md with a clea
 
 Issues and pull requests are welcome. Keep skills small, one job per skill, with a tested command in `tools/mdtool.py`. Please do not add dependencies — stdlib only.
 
+## Before you publish: a 2-minute checklist
+
+Run these four checks on any Markdown file before you share or publish it:
+
+- [ ] **Headings make sense:** `python tools/mdtool.py toc README.md` — read the table of contents on its own; if a heading is vague or out of order, fix it in the source.
+- [ ] **No dead local links:** `python tools/mdtool.py links README.md --check` — every relative link should point at a file that exists; external URLs are listed but not fetched, so open those yourself.
+- [ ] **Length is what you expect:** `python tools/mdtool.py count README.md` — check the word count and reading time against what you meant to write.
+- [ ] **It renders cleanly:** `python tools/mdtool.py to-html README.md --full` — open the generated `README.html` and eyeball headings, lists, and code blocks before sending it anywhere.
+
+Your original `.md` file is never overwritten, so you can re-run the checklist after every edit.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
