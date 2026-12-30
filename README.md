@@ -143,6 +143,21 @@ More offline Agent Skills by the same author — one focused skill per repo:
 **Keywords:** agent skills, AI agent Markdown, Markdown to HTML, table of contents, Markdown word count, Claude Code skills, Cursor skills, offline Markdown tool, Python Markdown CLI
 
 
+---
+
+## 🧱 Common Markdown Mistakes That Break Rendering
+
+If the HTML output looks wrong, check these first — they account for most rendering surprises:
+
+- **No blank line before a list or code block.** A list glued directly under a paragraph line is often swallowed into that paragraph. Leave an empty line between blocks.
+- **Skipped heading levels.** Jumping from `##` straight to `####` makes the generated table of contents nest oddly. Go one level deeper at a time, and keep a single `#` title.
+- **Unclosed code fences.** One missing closing fence turns the rest of the document into a code block. If everything after a certain point renders in monospace, look for the fence that never closed.
+- **Spaces in link targets.** `[my file](my file.md)` breaks; use `[my file](my%20file.md)` or rename the file with hyphens.
+- **Expecting tables and footnotes everywhere.** This converter handles the core subset, so a table that renders on GitHub may come out as plain text here — check the generated HTML before publishing.
+
+When in doubt, convert with `to-html`, open the result, and find the first block that renders wrong — the cause is almost always in the lines just above it.
+
+
 🔗 **New free skills:** [Universal Brain](https://github.com/megaartaiking-cmd/universal-ai-upgrade), [Viral Faceless Shorts Machine](https://github.com/megaartaiking-cmd/viral-faceless-shorts-machine), [Awwwards Website Designer](https://github.com/megaartaiking-cmd/awwwards-website-designer), [Faceless YouTube Automation](https://github.com/megaartaiking-cmd/faceless-youtube-automation), [Code Debugger](https://github.com/megaartaiking-cmd/code-debugger-incident-fixer) — more free AI skills on [Agensi.io](https://www.agensi.io) and https://github.com/megaartaiking-cmd
 
 ⭐ Star this repo if it helps you.
